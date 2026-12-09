@@ -154,6 +154,16 @@ export const SectionProjects = () => {
         <p className="description grey" ref={descriptionRef} >Solutions built for startups and enterprises <br className="hide-on-desktop" /> across multiple industries</p>
       </div>
       <div className="projects-content" ref={contentRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+        <div className="projects-ambient-backdrop" aria-hidden="true">
+          <Image
+            key={selectedIndex}
+            src={PROJECTS[selectedIndex]?.src || PROJECTS[0].src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="projects-ambient-backdrop-image"
+          />
+        </div>
         <div className="projects-gradient-top" />
         <div className="projects-gradient-bottom" />
         <div className="project-content-wrapper" ref={imageContainerRef} >

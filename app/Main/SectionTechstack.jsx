@@ -43,18 +43,7 @@ export const SectionTechstack = () => {
         // bento grid boxes animations
         gsap.fromTo(bentoBoxRef1.current, { rotationY: 30, scale: 0.6, opacity: 0 }, { rotationY: 0, scale: 1, opacity: 1, duration: 0.75, ease: 'power1', scrollTrigger: { trigger: bentoBoxRef1.current, start: "top bottom" } });
         gsap.fromTo(bentoBoxRef2.current, { rotationY: 30, scale: 0.6, opacity: 0 }, { rotationY: 0, scale: 1, opacity: 1, duration: 0.75, ease: 'power1', scrollTrigger: { trigger: bentoBoxRef2.current, start: "top bottom" } });
-        const addClassnames = () => {
-            const cards = document.querySelectorAll(".techstack-item-card");
-            cards.forEach((card, index) => {
-                card.classList.add(`techstack-item-card-animated-${index + 1}`);
-            });
-            setTimeout(() => {
-                cards.forEach((card) => {
-                    card.classList.add("techstack-item-card-animated-hover");
-                });
-            }, 1250);
-        };
-        gsap.fromTo(bentoBoxRef3.current, { rotationY: 30, scale: 0.6, opacity: 0 }, { delay: 0.2, rotationY: 0, scale: 1, opacity: 1, duration: 0.75, ease: 'power1', scrollTrigger: { trigger: bentoBoxRef3.current, start: "top bottom" }, onComplete: addClassnames });
+        gsap.fromTo(bentoBoxRef3.current, { rotationY: 30, scale: 0.6, opacity: 0 }, { delay: 0.2, rotationY: 0, scale: 1, opacity: 1, duration: 0.75, ease: 'power1', scrollTrigger: { trigger: bentoBoxRef3.current, start: "top bottom" } });
 
     }, [])
 
@@ -157,6 +146,14 @@ export const SectionTechstack = () => {
             .on('slideFocus', tweenEffects);
     }, [emblaApi, setTweenNodes, setTweenFactor, tweenEffects]);
 
+    const slideLogos = [
+        { src: "/logos/blenderwhite.svg", alt: "Blender" },
+        { src: "/logos/ae.svg", alt: "After Effects" },
+        { src: "/logos/photoshop.svg", alt: "Photoshop" },
+        { src: "/logos/davinciresolvewhite.svg", alt: "DaVinci Resolve" },
+        { src: "/logos/houdini.png", alt: "Houdini" },
+    ];
+
     const slideDescriptions = [
         "We create stunning 3D models, animations, and realistic environments for immersive experiences.",
         "Dynamic motion graphics and cinematic visual effects brought to life with seamless precision.",
@@ -164,6 +161,35 @@ export const SectionTechstack = () => {
         "Professional-grade video editing and vibrant color grading for high-quality storytelling impact.",
         "Complex simulations and breathtaking VFX for cutting-edge creativity in every project.",
     ];
+
+    const activeSlideIndex = selectedIndex % slideDescriptions.length;
+
+    const [activeCardIndex, setActiveCardIndex] = useState(0);
+
+    const updateCards = [
+        {
+            title: "Slack",
+            logo: "/logos/slack.png",
+            message: "Content draft progress at 75%. Feedback incorporated, updates shared.",
+            date: "Nov 5",
+        },
+        {
+            title: "Gmail",
+            logo: "/logos/gmail.png",
+            message: "Development is now 90% complete. Testing schedule shared with all stakeholders.",
+            date: "Nov 6",
+        },
+        {
+            title: "Notion",
+            logo: "/logos/notion.png",
+            message: "Design phase completed successfully. Tasks updated and prepared for review.",
+            date: "Nov 7",
+        },
+    ];
+
+    const handleCycleCard = () => {
+        setActiveCardIndex((prev) => (prev + 1) % updateCards.length);
+    };
 
     return (
         <section className="techstack">
@@ -208,45 +234,27 @@ export const SectionTechstack = () => {
                                     <Image src="/images/abs.webp" className="techstack-item-content-column-slider-image" alt=""  width={1920} height={1080} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 50vw" />
                                     <div className="techstack-item-content-column-slider-carousel" ref={emblaRef} >
                                         <div className="techstack-item-content-column-slider-carousel-row">
-                                            <div className="techstack-item-content-column-slider-item">
-                                                <div className="techstack-item-content-column-slider-item-child">
-                                                    <Image src="/logos/blenderwhite.svg" className="techstack-item-content-column-slider-item-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
+                                            {[...slideLogos, ...slideLogos].map((logo, idx) => (
+                                                <div key={`${logo.alt}-${idx}`} className="techstack-item-content-column-slider-item">
+                                                    <div className="techstack-item-content-column-slider-item-child">
+                                                        <Image src={logo.src} className="techstack-item-content-column-slider-item-image" alt={logo.alt} width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div className="techstack-item-content-column-slider-item">
-                                                <div className="techstack-item-content-column-slider-item-child">
-                                                    <Image src="/logos/ae.svg" className="techstack-item-content-column-slider-item-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
-                                                </div>
-                                            </div>
-                                            <div className="techstack-item-content-column-slider-item">
-                                                <div className="techstack-item-content-column-slider-item-child">
-                                                    <Image src="/logos/photoshop.svg" className="techstack-item-content-column-slider-item-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
-                                                </div>
-                                            </div>
-                                            <div className="techstack-item-content-column-slider-item">
-                                                <div className="techstack-item-content-column-slider-item-child">
-                                                    <Image src="/logos/davinciresolvewhite.svg" className="techstack-item-content-column-slider-item-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
-                                                </div>
-                                            </div>
-                                            <div className="techstack-item-content-column-slider-item">
-                                                <div className="techstack-item-content-column-slider-item-child">
-                                                    <Image src="/logos/houdini.png" className="techstack-item-content-column-slider-item-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
-                                                </div>
-                                            </div>
+                                            ))}
                                         </div>
                                     </div>
                                 </div>
                                 <div className="techstack-item-content-column-textbox">
                                     <h2 className="small-subheadline white" >Integration Is Key</h2>
                                     <motion.p
-                                        key={selectedIndex}
+                                        key={activeSlideIndex}
                                         className="description grey"
                                         initial={{ opacity: 0, filter: "blur(10px)" }}
                                         animate={{ opacity: 1, filter: "blur(0px)" }}
                                         exit={{ opacity: 0, filter: "blur(10px)" }}
                                         transition={{ duration: 0.5 }}
                                     >
-                                        {slideDescriptions[selectedIndex]}
+                                        {slideDescriptions[activeSlideIndex]}
                                     </motion.p>
                                 </div>
                                 <div className="techstack-item-content-column-border" />
@@ -261,13 +269,13 @@ export const SectionTechstack = () => {
                                     </div>
                                     <div className="techstack-item-content-column-bottom-center">
                                         <div className="embla__dots-small">
-                                            {scrollSnaps.map((_, index) => (
+                                            {slideLogos.map((_, index) => (
                                                 <DotButton
                                                     key={index}
                                                     onClick={() => onDotButtonClick(index)}
                                                     aria-label={`Go to techstack slide ${index + 1}`}
                                                     className={'embla__dot-small'.concat(
-                                                        index === selectedIndex ? ' embla__dot--selected-small' : ''
+                                                        index === activeSlideIndex ? ' embla__dot--selected-small' : ''
                                                     )}
                                                 />
                                             ))}
@@ -293,43 +301,51 @@ export const SectionTechstack = () => {
                                 <h2 className="small-subheadline white" >Seamless Client Updates</h2>
                                 <p className="description grey" >Personalized tools, effortless updates, communication made simple.</p>
                             </div>
-                            <div className="techstack-item-cards">
-                                <div className="techstack-item-card techstack-item-card-1" >
-                                    <div className="techstack-item-card-content techstack-item-card-content-1">
-                                        <div className="techstack-item-card-content-top">
-                                            <p className="description white" >Slack</p>
-                                            <Image src="/logos/slack.png" className="techstack-item-card-content-top-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
-                                        </div>
-                                        <div className="techstack-item-card-content-bottom">
-                                            <p className="small-description grey" >Content draft progress at 75%. Feedback incorporated, updates shared.</p>
-                                        </div>
-                                        <p className="small-description grey" >Nov 5</p>
-                                    </div>
-                                </div>
-                                <div className="techstack-item-card techstack-item-card-2" >
-                                    <div className="techstack-item-card-content techstack-item-card-content-2">
-                                        <div className="techstack-item-card-content-top">
-                                            <p className="description white" >Gmail</p>
-                                            <Image src="/logos/gmail.png" className="techstack-item-card-content-top-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
-                                        </div>
-                                        <div className="techstack-item-card-content-bottom">
-                                            <p className="small-description grey" >Development is now 90% complete. Testing schedule shared with all stakeholders.</p>
-                                        </div>
-                                        <p className="small-description grey" >Nov 6</p>
-                                    </div>
-                                </div>
-                                <div className="techstack-item-card techstack-item-card-3" >
-                                    <div className="techstack-item-card-content">
-                                        <div className="techstack-item-card-content-top">
-                                            <p className="description white" >Notion</p>
-                                            <Image src="/logos/notion.png" className="techstack-item-card-content-top-image" alt=""  width={512} height={512} sizes="(max-width: 768px) 10vw, 5vw" />
-                                        </div>
-                                        <div className="techstack-item-card-content-bottom">
-                                            <p className="small-description grey" >Design phase completed successfully. Tasks updated and prepared for review.</p>
-                                        </div>
-                                        <p className="small-description grey" >Nov 7</p>
-                                    </div>
-                                </div>
+                            <div
+                                className="techstack-item-cards"
+                                onClick={handleCycleCard}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        handleCycleCard();
+                                    }
+                                }}
+                                role="button"
+                                tabIndex={0}
+                                aria-label="Cycle through client update cards"
+                            >
+                                {updateCards.map((card, index) => {
+                                    const offset = (index - activeCardIndex + updateCards.length) % updateCards.length;
+                                    const isFront = offset === 0;
+                                    return (
+                                        <motion.div
+                                            key={card.title}
+                                            className={`techstack-item-card techstack-item-card-${index + 1}`}
+                                            animate={{
+                                                x: offset * -34,
+                                                y: 0,
+                                                scale: 1 - offset * 0.06,
+                                                opacity: isFront ? 1 : 1 - offset * 0.14,
+                                            }}
+                                            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                                            style={{ zIndex: updateCards.length - offset }}
+                                        >
+                                            <div className="techstack-item-card-content">
+                                                <div className="techstack-item-card-content-top">
+                                                    <p className="description white">{card.title}</p>
+                                                    <Image src={card.logo} className="techstack-item-card-content-top-image" alt={card.title} width={512} height={512} sizes="28px" />
+                                                </div>
+                                                <div className="techstack-item-card-content-bottom">
+                                                    <p className="small-description grey">{card.message}</p>
+                                                </div>
+                                                <div className="techstack-item-card-footer">
+                                                    <p className="small-description grey">{card.date}</p>
+                                                    <span className="techstack-item-card-hint">{index + 1} / {updateCards.length} · Tap to view next</span>
+                                                </div>
+                                            </div>
+                                        </motion.div>
+                                    );
+                                })}
                             </div>
                         </div>
                         <div className="background-gradient-circle-2" />

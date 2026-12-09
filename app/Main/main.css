@@ -462,7 +462,6 @@
 .projects-content {
     position: relative;
     width: 100%;
-    min-height: 80vh;
     height: auto;
     display: flex;
     align-items: center;
@@ -471,14 +470,29 @@
     cursor: pointer;
 }
 
+.projects-ambient-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.projects-ambient-backdrop-image {
+    object-fit: cover;
+    filter: blur(70px) saturate(1.35) brightness(0.42);
+    transform: scale(1.2);
+}
+
 .projects-gradient-top {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 20vh;
-    background: linear-gradient(to top, rgba(255, 255, 255, 0) 0%, #010101 100%);
+    height: 12vh;
+    background: linear-gradient(to top, rgba(1, 1, 1, 0) 0%, #010101 100%);
     z-index: 5;
+    pointer-events: none;
 }
 
 .projects-gradient-bottom {
@@ -486,15 +500,20 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 20vh;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #010101 100%);
+    height: 12vh;
+    background: linear-gradient(to bottom, rgba(1, 1, 1, 0) 0%, #010101 100%);
     z-index: 5;
+    pointer-events: none;
 }
 
 .project-content-wrapper {
-    width: 100%;
-    height: 120vh;
+    width: 75%;
+    max-width: 960px;
+    margin: 0 auto;
+    height: auto;
     display: flex;
+    position: relative;
+    z-index: 2;
 }
 
 .projects-carousel {
@@ -502,6 +521,10 @@
     width: 100%;
     display: flex;
     height: fit-content;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-composite: destination-in;
+    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-composite: intersect;
 }
 
 .projects-carousel-row {
@@ -512,22 +535,22 @@
 .projects-carousel-item {
     flex: 0 0 100%;
     min-width: 0;
-    height: 100%;
-    background-color: #010101;
+    height: auto;
+    background-color: transparent;
     user-select: none;
 }
 
 .projects-carousel-item-image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
 }
 
 .embla__dots {
     display: flex;
     gap: 0.5vw;
     position: absolute;
-    bottom: 5vh;
+    bottom: 2.5vh;
     z-index: 5;
 }
 
@@ -612,8 +635,9 @@
 
 .techstack-item-small {
     width: 39.5vw;
-    min-height: 70vh;
+    min-height: 58vh;
     height: auto;
+    padding: 2.75vw;
 }
 
 .techstack-item-small-border-radius {
@@ -679,48 +703,69 @@
     width: 100%;
     height: 100%;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
+    gap: 2.5vh;
 }
 
 .techstack-item-cards {
-        padding-bottom: 0;
-        margin-left: 0;
-        position: relative;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        width: 100%;
-        margin-top: 1rem;
-    }
+    position: relative;
+    width: clamp(290px, 25vw, 360px);
+    height: clamp(220px, 18vw, 255px);
+    margin: 0.5rem auto 0;
+    transform: translateX(34px);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+}
 
-    .techstack-item-card {
-        position: relative;
-        width: 100%;
-        height: auto;
-        min-height: unset;
-        border-radius: 16px;
-        padding: 1rem 1.25rem;
-        transform: none !important;
-        margin: 0 !important;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.03);
-        background-color: rgba(255, 255, 255, 0.03);
-        opacity: 1 !important;
-    }
+.techstack-item-card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: -12px 12px 32px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, rgba(28, 28, 32, 0.98) 0%, rgba(12, 12, 14, 0.99) 100%);
+    backdrop-filter: blur(12px);
+    transform-origin: left center;
+}
 
-    .techstack-item-card-1,
-    .techstack-item-card-2,
-    .techstack-item-card-3 {
-        opacity: 1 !important;
-        transform: none !important;
-        margin: 0 !important;
-    }
+.techstack-item-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 100%;
+}
 
-    .techstack-item-card-content-top-image {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-    }
+.techstack-item-card-content-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.techstack-item-card-content-top-image {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.techstack-item-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.techstack-item-card-hint {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.01em;
+}
 
     .techstack-item-content-column {
     width: 100%;
@@ -733,7 +778,8 @@
 
 .techstack-item-content-column-slider {
     width: 100%;
-    height: 100%;
+    height: 24vh;
+    min-height: 180px;
     border-radius: 25px;
     box-shadow: inset 0 0 0 calc(1px + 0px) rgba(255, 255, 255, 0.075), inset 0 0 5vw rgba(255, 255, 255, 0.05);
     background-color: rgba(255, 255, 255, 0.025);
@@ -1669,37 +1715,20 @@
     }
 
     .techstack-item-cards {
-        padding-bottom: 0;
-        margin-left: 0;
         position: relative;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        width: 100%;
-        margin-top: 1rem;
+        width: min(265px, calc(100% - 68px));
+        height: 210px;
+        margin: 0.75rem auto 0;
+        transform: translateX(34px);
     }
 
     .techstack-item-card {
-        position: relative;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: auto;
-        min-height: unset;
-        border-radius: 16px;
-        padding: 1rem 1.25rem;
-        transform: none !important;
-        margin: 0 !important;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.03);
-        background-color: rgba(255, 255, 255, 0.03);
-        opacity: 1 !important;
-    }
-
-    .techstack-item-card-1,
-    .techstack-item-card-2,
-    .techstack-item-card-3 {
-        opacity: 1 !important;
-        transform: none !important;
-        margin: 0 !important;
+        height: 100%;
+        border-radius: 20px;
+        padding: 1.25rem;
     }
 
     .techstack-item-card-content-top-image {
