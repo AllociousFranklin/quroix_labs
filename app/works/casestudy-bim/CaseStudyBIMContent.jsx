@@ -9,6 +9,16 @@ import { SplitText } from "gsap/all";
 import { ScrollTrigger } from "gsap/all";
 import { ArrowLeft } from "lucide-react";
 import { usePathname, useRouter } from 'next/navigation';
+import { CaseStudyTimeline } from "../CaseStudyTimeline";
+
+const TIMELINE_STEPS = [
+  { phase: "Phase 01 · Discovery", title: "CAD & BIM Data Mapping", description: "Audited multi-layered Revit and CAD metadata structures to identify high-friction lookup tasks." },
+  { phase: "Phase 02 · Architecture", title: "AgentCore & RAG Design", description: "Architected a stateful multi-agent RAG pipeline with strict, SOC2-aligned data access boundaries." },
+  { phase: "Phase 03 · Build", title: "LangGraph Agent Workflows", description: "Implemented specialized retrieval and validation agents for instant natural-language querying." },
+  { phase: "Phase 04 · Experience", title: "3D Studio Showcase", description: "Crafted an interactive digital presence highlighting complex architectural engineering capabilities." },
+  { phase: "Phase 05 · Validation", title: "Precision Benchmarking", description: "Evaluated retrieval accuracy across thousands of technical drawings and structural specifications." },
+  { phase: "Phase 06 · Impact", title: "3.5x Faster AI Rollout", description: "Achieved 90% accuracy in conversational BIM analysis and 3.5x faster production deployment ROI." },
+];
 
 gsap.registerPlugin(SplitText, ScrollTrigger, TextPlugin);
 
@@ -89,7 +99,31 @@ const CaseStudyBIMContent = () => {
 
         <div className="casestudy-info">
           <div className="casestudy-info-left">
-            <h2 className="small-subheadline white" ref={descriptionRef}>We architected a secure, multi-agent orchestration layer for BIM Engineering Studio, enabling real-time analysis of Building Information Modeling data. Utilizing the AgentCore Framework, we deployed custom RAG pipelines that allow architects and engineers to query complex CAD datasets via natural language, drastically reducing information retrieval time.</h2>
+            <div className="casestudy-info-left-top">
+              <p className="casestudy-info-label">Executive Summary</p>
+              <h2 className="small-subheadline white" ref={descriptionRef}>We architected a secure, multi-agent orchestration layer for BIM Engineering Studio, enabling real-time analysis of Building Information Modeling data. Utilizing the AgentCore Framework, we deployed custom RAG pipelines that allow architects and engineers to query complex CAD datasets via natural language, drastically reducing information retrieval time.</h2>
+            </div>
+            <div className="casestudy-info-metrics">
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">3.5x</span>
+                <span className="casestudy-info-metric-label">Faster Production AI Rollout</span>
+              </div>
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">90%</span>
+                <span className="casestudy-info-metric-label">Conversational Retrieval Accuracy</span>
+              </div>
+            </div>
+            <div className="casestudy-info-left-footer">
+              <div className="casestudy-info-tags">
+                <span className="casestudy-info-tag">AgentCore Framework</span>
+                <span className="casestudy-info-tag">LangGraph</span>
+                <span className="casestudy-info-tag">Custom RAG</span>
+                <span className="casestudy-info-tag">BIM / CAD</span>
+              </div>
+              <a href="https://www.studiotrielement.com/" target="_blank" rel="noopener noreferrer" className="casestudy-info-live-link">
+                Visit Live Project ↗
+              </a>
+            </div>
           </div>
           <div className="casestudy-info-right">
             <div className="casestudy-info-item" ref={casestudyCenterRef1}>
@@ -110,6 +144,12 @@ const CaseStudyBIMContent = () => {
             </div>
           </div>
         </div>
+
+        <CaseStudyTimeline
+          title="How We Built BIM Engineering Studio"
+          subtitle="Scaling architectural precision from raw CAD metadata to conversational AI workflows."
+          steps={TIMELINE_STEPS}
+        />
 
         <div className="casestudy-gallery">
           <div className="casestudy-gallery-full" ref={casestudyImageRef1}>

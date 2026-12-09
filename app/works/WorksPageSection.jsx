@@ -454,7 +454,7 @@ export const WorksPageSection = () => {
                 <div className="casestudies-carousel-row">
                   <div className="casestudies-item-padding" />
                   <div className="casestudies-item" >
-                    <Link href="https://trielementdesign.com/" target="_blank" rel="noopener noreferrer" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
+                    <Link href="/works/casestudy-mep" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
                       <div className="casestudies-item-content-textbox">
                         <div className="subheadline-box" >
                           <Zap className="subheadline-box-icon" />
@@ -476,7 +476,7 @@ export const WorksPageSection = () => {
                     </Link>
                   </div>
                   <div className="casestudies-item" >
-                    <Link href="https://www.studiotrielement.com/" target="_blank" rel="noopener noreferrer" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
+                    <Link href="/works/casestudy-bim" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
                       <div className="casestudies-item-content-textbox">
                         <div className="subheadline-box" >
                           <Zap className="subheadline-box-icon" />
@@ -498,7 +498,7 @@ export const WorksPageSection = () => {
                     </Link>
                   </div>
                   <div className="casestudies-item" >
-                    <Link href="https://wework4u.services/" target="_blank" rel="noopener noreferrer" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
+                    <Link href="/works/casestudy-smma" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
                       <div className="casestudies-item-content-textbox">
                         <div className="subheadline-box" >
                           <Zap className="subheadline-box-icon" />
@@ -520,7 +520,7 @@ export const WorksPageSection = () => {
                     </Link>
                   </div>
                   <div className="casestudies-item" >
-                    <Link href="https://flamegym.vercel.app/" target="_blank" rel="noopener noreferrer" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
+                    <Link href="/works/casestudy-gym" className="casestudies-item-content" style={{ textDecoration: 'none' }}>
                       <div className="casestudies-item-content-textbox">
                         <div className="subheadline-box" >
                           <Zap className="subheadline-box-icon" />

@@ -9,6 +9,16 @@ import { SplitText } from "gsap/all";
 import { ScrollTrigger } from "gsap/all";
 import { ArrowLeft } from "lucide-react";
 import { usePathname, useRouter } from 'next/navigation';
+import { CaseStudyTimeline } from "../CaseStudyTimeline";
+
+const TIMELINE_STEPS = [
+  { phase: "Phase 01 · Discovery", title: "MEP Workflow Audit", description: "Mapped manual bid review, RFP parsing, and engineering handoff bottlenecks across regional offices." },
+  { phase: "Phase 02 · Architecture", title: "FlowPilot Blueprint", description: "Designed an autonomous document ingestion pipeline connecting legacy BIM specs with LLM extraction." },
+  { phase: "Phase 03 · Build", title: "Custom n8n Orchestration", description: "Built secure, role-scoped n8n nodes to parse unstructured PDFs, schedules, and compliance sheets." },
+  { phase: "Phase 04 · Integration", title: "Web Platform & Quote Flow", description: "Launched a high-conversion web platform with instant project intake synced to internal engineering queues." },
+  { phase: "Phase 05 · Validation", title: "Accuracy & Latency Testing", description: "Stress-tested spec extraction against historical bids to guarantee precision and zero missed deliverables." },
+  { phase: "Phase 06 · Impact", title: "30% Faster Bid Turnaround", description: "Cut technical bid response latency by 30% and drove a 40% increase in qualified global inquiries." },
+];
 
 gsap.registerPlugin(SplitText, ScrollTrigger, TextPlugin);
 
@@ -89,7 +99,31 @@ const CaseStudyMEPContent = () => {
 
         <div className="casestudy-info">
           <div className="casestudy-info-left">
-            <h2 className="small-subheadline white" ref={descriptionRef}>We deployed a high-performance cognitive infrastructure for MEP Design Consultants, integrating autonomous workflows into their engineering pipeline. By leveraging the FlowPilot engine, we automated the processing of technical specifications, reducing manual data entry and accelerating project delivery for their global client base.</h2>
+            <div className="casestudy-info-left-top">
+              <p className="casestudy-info-label">Executive Summary</p>
+              <h2 className="small-subheadline white" ref={descriptionRef}>We deployed a high-performance cognitive infrastructure for MEP Design Consultants, integrating autonomous workflows into their engineering pipeline. By leveraging the FlowPilot engine, we automated the processing of technical specifications, reducing manual data entry and accelerating project delivery for their global client base.</h2>
+            </div>
+            <div className="casestudy-info-metrics">
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">30%</span>
+                <span className="casestudy-info-metric-label">Faster Technical Bid Response</span>
+              </div>
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">40%</span>
+                <span className="casestudy-info-metric-label">Increase in Global Inquiries</span>
+              </div>
+            </div>
+            <div className="casestudy-info-left-footer">
+              <div className="casestudy-info-tags">
+                <span className="casestudy-info-tag">FlowPilot Engine</span>
+                <span className="casestudy-info-tag">n8n Orchestration</span>
+                <span className="casestudy-info-tag">LLM Spec Parsing</span>
+                <span className="casestudy-info-tag">Next.js</span>
+              </div>
+              <a href="https://trielementdesign.com/" target="_blank" rel="noopener noreferrer" className="casestudy-info-live-link">
+                Visit Live Project ↗
+              </a>
+            </div>
           </div>
           <div className="casestudy-info-right">
             <div className="casestudy-info-item" ref={casestudyCenterRef1}>
@@ -110,6 +144,12 @@ const CaseStudyMEPContent = () => {
             </div>
           </div>
         </div>
+
+        <CaseStudyTimeline
+          title="How We Engineered MEP Design Consultants"
+          subtitle="From auditing manual bid pipelines to deploying autonomous engineering workflows."
+          steps={TIMELINE_STEPS}
+        />
 
         <div className="casestudy-gallery">
           <div className="casestudy-gallery-full" ref={casestudyImageRef1}>

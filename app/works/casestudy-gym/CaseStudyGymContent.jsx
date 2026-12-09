@@ -9,6 +9,16 @@ import { SplitText } from "gsap/all";
 import { ScrollTrigger } from "gsap/all";
 import { ArrowLeft } from "lucide-react";
 import { usePathname, useRouter } from 'next/navigation';
+import { CaseStudyTimeline } from "../CaseStudyTimeline";
+
+const TIMELINE_STEPS = [
+  { phase: "Phase 01 · Discovery", title: "Member Journey Mapping", description: "Identified churn signals, drop-off windows, and manual front-desk follow-up gaps." },
+  { phase: "Phase 02 · Architecture", title: "Retention System Design", description: "Designed persistent, always-on AgentCore workflows triggered by attendance and booking events." },
+  { phase: "Phase 03 · Build", title: "Lindy AI & Webhooks", description: "Integrated Lindy AI agents with custom webhooks for automated check-ins and renewal nudges." },
+  { phase: "Phase 04 · Experience", title: "High-Energy Brand Hub", description: "Launched a sleek, mobile-first digital experience driving seamless class bookings and sign-ups." },
+  { phase: "Phase 05 · Validation", title: "Cross-Channel Sync Testing", description: "Verified real-time synchronization across web sign-ups, mobile notifications, and CRM records." },
+  { phase: "Phase 06 · Impact", title: "30% Lower Churn", description: "Reduced membership churn by 30%, lifted engagement by 45%, and grew direct sign-ups by 20%." },
+];
 
 gsap.registerPlugin(SplitText, ScrollTrigger, TextPlugin);
 
@@ -89,7 +99,31 @@ const CaseStudyGymContent = () => {
 
         <div className="casestudy-info">
           <div className="casestudy-info-left">
-            <h2 className="small-subheadline white" ref={descriptionRef}>We deployed an automated membership intelligence system for Flame Gym, utilizing persistent, always-on recurring agents to manage member engagement and retention. By orchestrating the AgentCore Framework with personalized productivity agents, we created a seamless, high-energy digital experience that proactively addresses member churn.</h2>
+            <div className="casestudy-info-left-top">
+              <p className="casestudy-info-label">Executive Summary</p>
+              <h2 className="small-subheadline white" ref={descriptionRef}>We deployed an automated membership intelligence system for Flame Gym, utilizing persistent, always-on recurring agents to manage member engagement and retention. By orchestrating the AgentCore Framework with personalized productivity agents, we created a seamless, high-energy digital experience that proactively addresses member churn.</h2>
+            </div>
+            <div className="casestudy-info-metrics">
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">-30%</span>
+                <span className="casestudy-info-metric-label">Reduction in Member Churn</span>
+              </div>
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">+45%</span>
+                <span className="casestudy-info-metric-label">Member Engagement Score</span>
+              </div>
+            </div>
+            <div className="casestudy-info-left-footer">
+              <div className="casestudy-info-tags">
+                <span className="casestudy-info-tag">AgentCore Framework</span>
+                <span className="casestudy-info-tag">Lindy AI</span>
+                <span className="casestudy-info-tag">Webhook Automation</span>
+                <span className="casestudy-info-tag">Next.js</span>
+              </div>
+              <a href="https://flamegym.vercel.app/" target="_blank" rel="noopener noreferrer" className="casestudy-info-live-link">
+                Visit Live Project ↗
+              </a>
+            </div>
           </div>
           <div className="casestudy-info-right">
             <div className="casestudy-info-item" ref={casestudyCenterRef1}>
@@ -110,6 +144,12 @@ const CaseStudyGymContent = () => {
             </div>
           </div>
         </div>
+
+        <CaseStudyTimeline
+          title="How We Built Flame Gym"
+          subtitle="From churn analysis to persistent membership intelligence and direct digital growth."
+          steps={TIMELINE_STEPS}
+        />
 
         <div className="casestudy-gallery">
           <div className="casestudy-gallery-full" ref={casestudyImageRef1}>

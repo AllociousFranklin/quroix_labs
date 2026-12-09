@@ -9,6 +9,16 @@ import { SplitText } from "gsap/all";
 import { ScrollTrigger } from "gsap/all";
 import { ArrowLeft } from "lucide-react";
 import { usePathname, useRouter } from 'next/navigation';
+import { CaseStudyTimeline } from "../CaseStudyTimeline";
+
+const TIMELINE_STEPS = [
+  { phase: "Phase 01 · Discovery", title: "Funnel & Bottleneck Audit", description: "Analyzed lead drop-off points and manual client onboarding steps across CRM and Slack channels." },
+  { phase: "Phase 02 · Architecture", title: "Growth Engine Blueprint", description: "Designed an autonomous FlowPilot orchestration layer with real-time lead scoring and routing." },
+  { phase: "Phase 03 · Build", title: "Python & Agent Pipelines", description: "Built custom Python microservices and Zapier Agents to sync 7,000+ marketing and CRM touchpoints." },
+  { phase: "Phase 04 · Experience", title: "High-Converting Agency Site", description: "Engineered a fast, conversion-focused web presence integrated directly with automated booking." },
+  { phase: "Phase 05 · Optimization", title: "Sentiment & SLA Tuning", description: "Calibrated real-time sentiment scoring and automated follow-ups to eliminate response delays." },
+  { phase: "Phase 06 · Impact", title: "65% Faster Onboarding", description: "Boosted sales conversions by 25%, accelerated onboarding by 65%, and cut ops costs by 40%." },
+];
 
 gsap.registerPlugin(SplitText, ScrollTrigger, TextPlugin);
 
@@ -89,7 +99,31 @@ const CaseStudySMMAContent = () => {
 
         <div className="casestudy-info">
           <div className="casestudy-info-left">
-            <h2 className="small-subheadline white" ref={descriptionRef}>We engineered an autonomous growth engine for a high-volume SMMA, deploying AI-driven lead scoring and automated onboarding pipelines. By integrating real-time sentiment analysis and multi-channel orchestration, we transformed their client acquisition process from a manual bottleneck into a scalable, intelligent system.</h2>
+            <div className="casestudy-info-left-top">
+              <p className="casestudy-info-label">Executive Summary</p>
+              <h2 className="small-subheadline white" ref={descriptionRef}>We engineered an autonomous growth engine for a high-volume SMMA, deploying AI-driven lead scoring and automated onboarding pipelines. By integrating real-time sentiment analysis and multi-channel orchestration, we transformed their client acquisition process from a manual bottleneck into a scalable, intelligent system.</h2>
+            </div>
+            <div className="casestudy-info-metrics">
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">65%</span>
+                <span className="casestudy-info-metric-label">Faster Client Onboarding</span>
+              </div>
+              <div className="casestudy-info-metric">
+                <span className="casestudy-info-metric-value">+25%</span>
+                <span className="casestudy-info-metric-label">Sales Conversion Lift</span>
+              </div>
+            </div>
+            <div className="casestudy-info-left-footer">
+              <div className="casestudy-info-tags">
+                <span className="casestudy-info-tag">FlowPilot Engine</span>
+                <span className="casestudy-info-tag">Zapier Agents</span>
+                <span className="casestudy-info-tag">Python Microservices</span>
+                <span className="casestudy-info-tag">Sentiment AI</span>
+              </div>
+              <a href="https://wework4u.services/" target="_blank" rel="noopener noreferrer" className="casestudy-info-live-link">
+                Visit Live Project ↗
+              </a>
+            </div>
           </div>
           <div className="casestudy-info-right">
             <div className="casestudy-info-item" ref={casestudyCenterRef1}>
@@ -110,6 +144,12 @@ const CaseStudySMMAContent = () => {
             </div>
           </div>
         </div>
+
+        <CaseStudyTimeline
+          title="How We Scaled SMMA Agency"
+          subtitle="Turning manual lead acquisition and onboarding into an autonomous growth engine."
+          steps={TIMELINE_STEPS}
+        />
 
         <div className="casestudy-gallery">
           <div className="casestudy-gallery-full" ref={casestudyImageRef1}>

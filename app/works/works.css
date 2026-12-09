@@ -501,16 +501,101 @@
 
 .casestudy-info {
     width: 100%;
-    padding: 15vh 10vw;
+    padding: 10vh 10vw;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10vw;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 6vw;
+    align-items: stretch;
 }
 
 .casestudy-info-left {
     display: flex;
     flex-direction: column;
-    gap: 5vh;
+    justify-content: space-between;
+    gap: 2.5vh;
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.casestudy-info-left-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vh;
+}
+
+.casestudy-info-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.casestudy-info-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.casestudy-info-metric-value {
+    font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.casestudy-info-metric-label {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.58);
+    line-height: 1.35;
+}
+
+.casestudy-info-left-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.casestudy-info-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.casestudy-info-tag {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.78rem;
+}
+
+.casestudy-info-live-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
+}
+
+.casestudy-info-live-link:hover {
+    opacity: 1;
+}
+
+.casestudy-info-left .small-subheadline {
+    font-size: clamp(1.1rem, 1.3vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .casestudy-info-right {
@@ -857,9 +942,14 @@
     }
 
     .casestudy-info {
-        padding: 20vw 5vw;
+        padding: 14vw 5vw;
         grid-template-columns: 1fr;
-        gap: 15vw;
+        gap: 10vw;
+    }
+
+    .casestudy-info-left {
+        position: static;
+        padding: 1.25rem;
     }
 
     .casestudy-info-item {
@@ -889,4 +979,280 @@
         grid-column: 1 / -1;
     }
 
+}
+
+/* CASE STUDY EXECUTION TIMELINE */
+
+.cs-timeline-section {
+    width: 100%;
+    padding: 8vh 10vw 14vh;
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.cs-timeline-section::before,
+.cs-timeline-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 10vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cs-timeline-section::before {
+    top: 0;
+    background: linear-gradient(to bottom, #010101 0%, transparent 100%);
+}
+
+.cs-timeline-section::after {
+    bottom: 0;
+    background: linear-gradient(to top, #010101 0%, transparent 100%);
+}
+
+.cs-timeline-header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 7vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5vh;
+}
+
+.cs-timeline-eyebrow {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.cs-timeline-subtitle {
+    max-width: 580px;
+}
+
+.cs-timeline-track {
+    position: relative;
+    z-index: 2;
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-timeline-row {
+    display: grid;
+    grid-template-columns: 1fr 156px 1fr;
+    align-items: center;
+    height: 156px;
+    margin-top: -22px;
+}
+
+.cs-timeline-row:first-child {
+    margin-top: 0;
+}
+
+.cs-timeline-col {
+    display: flex;
+    align-items: center;
+}
+
+.cs-timeline-col--left {
+    justify-content: flex-end;
+    padding-right: 14px;
+}
+
+.cs-timeline-col--right {
+    justify-content: flex-start;
+    padding-left: 14px;
+}
+
+.cs-timeline-card-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 400px;
+}
+
+.cs-timeline-card {
+    background: rgba(14, 14, 17, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+.cs-timeline-phase {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--step-start);
+    margin-bottom: 0.25rem;
+}
+
+.cs-timeline-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 0.3rem;
+    line-height: 1.3;
+}
+
+.cs-timeline-card-desc {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.68);
+    margin: 0;
+    line-height: 1.48;
+}
+
+.cs-timeline-wave {
+    width: 72px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.cs-timeline-center {
+    position: relative;
+    width: 156px;
+    height: 156px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cs-timeline-center::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 65%, transparent 72%);
+    pointer-events: none;
+}
+
+.cs-timeline-arc {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--step-start) 0%, var(--step-end) 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
+}
+
+.cs-timeline-arc--right {
+    clip-path: inset(0 0 0 50%);
+}
+
+.cs-timeline-arc--left {
+    clip-path: inset(0 50% 0 0);
+}
+
+.cs-timeline-node {
+    position: relative;
+    z-index: 2;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1b1b20, #0b0b0e);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cs-timeline-node-inner {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 2px solid var(--step-start);
+    background: #101014;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .cs-timeline-section {
+        padding: 10vw 5vw 14vw;
+    }
+
+    .cs-timeline-track {
+        gap: 1.25rem;
+    }
+
+    .cs-timeline-row {
+        grid-template-columns: 64px 1fr;
+        height: auto;
+        margin-top: 0;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .cs-timeline-col--left,
+    .cs-timeline-col--right {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-start;
+        padding: 0;
+    }
+
+    .cs-timeline-center {
+        grid-column: 1;
+        grid-row: 1;
+        width: 64px;
+        height: auto;
+        min-height: 64px;
+    }
+
+    .cs-timeline-arc,
+    .cs-timeline-wave {
+        display: none;
+    }
+
+    .cs-timeline-center::after {
+        content: "";
+        position: absolute;
+        top: 64px;
+        bottom: -1.25rem;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-50%);
+        background: linear-gradient(180deg, var(--step-start), transparent);
+    }
+
+    .cs-timeline-row:last-child .cs-timeline-center::after {
+        display: none;
+    }
+
+    .cs-timeline-node {
+        width: 56px;
+        height: 56px;
+    }
+
+    .cs-timeline-node-inner {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .cs-timeline-card-group {
+        max-width: 100%;
+    }
 }
