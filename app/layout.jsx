@@ -102,7 +102,7 @@ export default function RootLayout({ children }) {
       <body className={`${sfProText.variable} ${sfProDisplay.variable} ${causten.variable}`}>
         {/* Global Loading Screen */}
         <div id="global-loader" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: '#010101', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'opacity 0.5s ease-in-out', pointerEvents: 'auto' }}>
-          <img src="/images/loading.gif" style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%' }} alt="Loading" />
+          <img src="/images/loading.gif" style={{ width: 'clamp(150px, 15vw, 240px)', height: 'auto', objectFit: 'contain' }} alt="Loading" />
         </div>
         {/* Auto-dismiss loader after 3s — runs before React hydration */}
         <script dangerouslySetInnerHTML={{ __html: `

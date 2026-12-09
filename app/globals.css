@@ -746,6 +746,7 @@ section {
 
 .loading-screen {
   width: 100%;
+  min-height: 100vh;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -755,8 +756,8 @@ section {
 }
 
 .loading-image-box {
-  width: 17.5vw;
-  height: 17.5vw;
+  width: clamp(150px, 15vw, 240px);
+  height: clamp(150px, 15vw, 240px);
   overflow: hidden;
   position: relative;
 }
@@ -1367,8 +1368,8 @@ section {
   /* LOADING SCREEN */
 
   .loading-image-box {
-    width: 40vw;
-    height: 40vw;
+    width: clamp(150px, 36vw, 225px);
+    height: clamp(150px, 36vw, 225px);
   }
 
   .website-loading-video {
