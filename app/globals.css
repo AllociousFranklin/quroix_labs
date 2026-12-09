@@ -801,10 +801,17 @@ section {
 }
 
 .navigation-inside-left {
-  width: 10%;
+  width: fit-content;
+  height: 100%;
   display: flex;
   align-items: center;
   gap: 0.25vw;
+}
+
+.navigation-inside-left a {
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
 .mobile-menu {
@@ -815,6 +822,8 @@ section {
 .navigation-inside-left-image {
   width: auto;
   height: 3.5vh;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .navigation-inside-right {
