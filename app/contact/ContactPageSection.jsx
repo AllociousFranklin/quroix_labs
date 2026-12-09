@@ -118,12 +118,10 @@ export const ContactPageSection = () => {
                   <p className="description white" >quroixlabs@gmail.com</p>
                 </div>
 
-                {/* Address card */}
+                {/* Location card */}
                 <div className="contact-content-item opacity-blur" ref={contactItem4} >
-                  <p className="contact-item-label" >Address</p>
-                  <p className="description white" >43,vivekanandhar Street, KK Nagar</p>
-                  <p className="description white" >Chennai</p>
-                  <p className="description white" >Tamil Nadu</p>
+                  <p className="contact-item-label" >Location</p>
+                  <p className="description white" >Remote — Global Operations</p>
                 </div>
 
               </div>

@@ -30,18 +30,18 @@ export const AboutPageSection = () => {
     useEffect(() => {
 
         // title animation
-        const titleSplit = new SplitText(titleRef.current, { type: "words, chars" });
-        gsap.fromTo(titleSplit.chars, { 'will-change': 'opacity, transform', filter: 'blur(8px)', opacity: 0, yPercent: 50 }, { delay: 0.2, opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.02, duration: 0.75, ease: "power1" });
+        const titleSplit = new SplitText(titleRef.current, { type: "words" });
+        gsap.fromTo(titleSplit.words, { 'will-change': 'opacity, transform', filter: 'blur(3px)', opacity: 0, yPercent: 35 }, { delay: 0, opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.008, duration: 0.18, ease: "power3.out" });
 
         // description animation
-        gsap.to(descriptionRef.current, { opacity: 1, filter: 'blur(0px)', duration: 1, delay: 0.6 })
+        gsap.to(descriptionRef.current, { opacity: 1, filter: 'blur(0px)', duration: 0.18, delay: 0.04, ease: "power3.out" })
 
         // line animation
-        gsap.fromTo(lineRef.current, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.5, delay: 0.5 })
+        gsap.fromTo(lineRef.current, { opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, delay: 0.02 })
 
         // title 2 animation
         const titleSplit2 = new SplitText(titleRef2.current, { type: "words" });
-        gsap.fromTo(titleSplit2.words, { 'will-change': 'opacity', filter: 'blur(8px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.025, ease: 'sine', scrollTrigger: { trigger: titleRef2.current, start: "top 95%", end: "bottom center", scrub: true } });
+        gsap.fromTo(titleSplit2.words, { 'will-change': 'opacity', filter: 'blur(3px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.004, duration: 0.16, ease: 'power3.out', scrollTrigger: { trigger: titleRef2.current, start: "top bottom" } });
 
         // team member boxes animations
         itemRefs.current.forEach((item, index) => {

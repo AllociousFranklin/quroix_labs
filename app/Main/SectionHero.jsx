@@ -54,13 +54,13 @@ export const SectionHero = () => {
   // GSAP ANIMATIONS
   useEffect(() => {
 
-    if (titleRef.current) gsap.fromTo(titleRef.current, { 'will-change': 'opacity, transform', filter: 'blur(8px)', opacity: 0, yPercent: 50 }, { delay: 0.4, opacity: 1, filter: 'blur(0px)', yPercent: 0, duration: 0.75, ease: "power1" });
+    if (titleRef.current) gsap.fromTo(titleRef.current, { 'will-change': 'opacity, transform', filter: 'blur(3px)', opacity: 0, yPercent: 35 }, { delay: 0, opacity: 1, filter: 'blur(0px)', yPercent: 0, duration: 0.2, ease: "power3.out" });
 
-    if (descriptionRef.current) gsap.fromTo(descriptionRef.current, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 1, delay: 0.9 })
+    if (descriptionRef.current) gsap.fromTo(descriptionRef.current, { opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, delay: 0.05, ease: "power3.out" })
 
     // buttons animation
-    if (buttonRef1.current) gsap.fromTo(buttonRef1.current, { opacity: 0, filter: 'blur(8px)' }, { delay: 1.1, opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: "power1" })
-    if (buttonRef2.current) gsap.fromTo(buttonRef2.current, { opacity: 0, filter: 'blur(8px)' }, { delay: 1.4, opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: "power1" })
+    if (buttonRef1.current) gsap.fromTo(buttonRef1.current, { opacity: 0, filter: 'blur(3px)' }, { delay: 0.08, opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: "power3.out" })
+    if (buttonRef2.current) gsap.fromTo(buttonRef2.current, { opacity: 0, filter: 'blur(3px)' }, { delay: 0.1, opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: "power3.out" })
 
     // logos wrapper animation
     if (logosWrapperRef.current) gsap.fromTo(logosWrapperRef.current, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 1, delay: 0.9 })

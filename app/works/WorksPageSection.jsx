@@ -41,17 +41,17 @@ export const WorksPageSection = () => {
   useEffect(() => {
 
     // headline text animation
-    const titleSplit = new SplitText(titleRef.current, { type: "words, chars" });
-    gsap.fromTo(titleSplit.chars, { 'will-change': 'opacity, transform', filter: 'blur(8px)', opacity: 0, yPercent: 50 }, { delay: 0.2, opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.02, duration: 0.75, ease: "power1" });
+    const titleSplit = new SplitText(titleRef.current, { type: "words" });
+    gsap.fromTo(titleSplit.words, { 'will-change': 'opacity, transform', filter: 'blur(3px)', opacity: 0, yPercent: 35 }, { delay: 0, opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.008, duration: 0.18, ease: "power3.out" });
 
     // description text animation
-    gsap.to(descriptionRef.current, { opacity: 1, filter: 'blur(0px)', duration: 1, delay: 0.6 })
+    gsap.to(descriptionRef.current, { opacity: 1, filter: 'blur(0px)', duration: 0.18, delay: 0.04, ease: "power3.out" })
 
     // line animation
-    gsap.fromTo(lineRef.current, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.5, delay: 0.5 })
+    gsap.fromTo(lineRef.current, { opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, delay: 0.02 })
 
     // work carousel items animation
-    gsap.to(worksItemRef1.current, { delay: 0.4, opacity: 0, duration: 1, ease: 'power1' });
+    gsap.to(worksItemRef1.current, { delay: 0.02, opacity: 0, duration: 0.2, ease: 'power3.out' });
 
     // industry images
     gsap.fromTo(industryImageRef1.current, { width: 0 }, { width: "100%", scrollTrigger: { trigger: industryImageRef1.current, start: "top bottom", end: "center center", scrub: true } });
@@ -69,14 +69,14 @@ export const WorksPageSection = () => {
     // subtitle text animation
     const subtitleSplit1 = new SplitText(subtitleRef1.current, { type: "words" });
     const subtitleSplit2 = new SplitText(subtitleRef2.current, { type: "words" });
-    gsap.fromTo(subtitleSplit1.words, { 'will-change': 'opacity, transform', filter: 'blur(8px)', opacity: 0, yPercent: 50 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.05, duration: 0.75, ease: "power2", scrollTrigger: { trigger: subtitleRef1.current, start: "top 95%" } });
-    gsap.fromTo(subtitleSplit2.words, { 'will-change': 'opacity, transform', filter: 'blur(8px)', opacity: 0, yPercent: 50 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.05, duration: 0.75, ease: "power2", scrollTrigger: { trigger: subtitleRef2.current, start: "top 95%" } });
+    gsap.fromTo(subtitleSplit1.words, { 'will-change': 'opacity, transform', filter: 'blur(3px)', opacity: 0, yPercent: 35 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.008, duration: 0.18, ease: "power3.out", scrollTrigger: { trigger: subtitleRef1.current, start: "top bottom" } });
+    gsap.fromTo(subtitleSplit2.words, { 'will-change': 'opacity, transform', filter: 'blur(3px)', opacity: 0, yPercent: 35 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.008, duration: 0.18, ease: "power3.out", scrollTrigger: { trigger: subtitleRef2.current, start: "top bottom" } });
 
     // description text animation
     const subdescriptionSplit1 = new SplitText(subdescriptionRef1.current, { type: "words" });
     const subdescriptionSplit2 = new SplitText(subdescriptionRef2.current, { type: "words" });
-    gsap.fromTo(subdescriptionSplit1.words, { filter: 'blur(8px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.025, ease: 'sine', scrollTrigger: { trigger: subdescriptionRef1.current, start: "top 95%" } });
-    gsap.fromTo(subdescriptionSplit2.words, { filter: 'blur(8px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.025, ease: 'sine', scrollTrigger: { trigger: subdescriptionRef2.current, start: "top 95%" } });
+    gsap.fromTo(subdescriptionSplit1.words, { filter: 'blur(3px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.004, duration: 0.16, ease: 'power3.out', scrollTrigger: { trigger: subdescriptionRef1.current, start: "top bottom" } });
+    gsap.fromTo(subdescriptionSplit2.words, { filter: 'blur(3px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.004, duration: 0.16, ease: 'power3.out', scrollTrigger: { trigger: subdescriptionRef2.current, start: "top bottom" } });
 
   }, [])
 

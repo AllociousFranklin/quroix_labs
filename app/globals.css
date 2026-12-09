@@ -206,7 +206,7 @@ section {
 
 .opacity-blur {
   opacity: 0;
-  filter: blur(8px);
+  filter: blur(3px);
 }
 
 .opacity {

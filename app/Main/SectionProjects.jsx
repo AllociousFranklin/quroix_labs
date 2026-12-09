@@ -41,19 +41,19 @@ export const SectionProjects = () => {
   useEffect(() => {
     // subheadline box animation
     if (subheadlineBoxRef.current) {
-      gsap.to(subheadlineBoxRef.current, { opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power1', scrollTrigger: { trigger: subheadlineBoxRef.current, start: "top 95%" } });
+      gsap.to(subheadlineBoxRef.current, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power3.out', scrollTrigger: { trigger: subheadlineBoxRef.current, start: "top bottom" } });
     }
 
     // headline text animation
     if (titleRef.current) {
-      const titleSplit = new SplitText(titleRef.current, { type: "words, chars" });
-      gsap.fromTo(titleSplit.words, { 'will-change': 'opacity, transform', filter: 'blur(8px)', opacity: 0, yPercent: 50 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.05, duration: 0.75, ease: "power2", scrollTrigger: { trigger: titleRef.current, start: "top 95%" } });
+      const titleSplit = new SplitText(titleRef.current, { type: "words" });
+      gsap.fromTo(titleSplit.words, { 'will-change': 'opacity, transform', filter: 'blur(3px)', opacity: 0, yPercent: 35 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.008, duration: 0.18, ease: "power3.out", scrollTrigger: { trigger: titleRef.current, start: "top bottom" } });
     }
 
     // description text animation
     if (descriptionRef.current) {
-      const descriptionSplit = new SplitText(descriptionRef.current, { type: "words, chars" });
-      gsap.fromTo(descriptionSplit.words, { filter: 'blur(8px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.025, ease: 'sine', scrollTrigger: { trigger: descriptionRef.current, start: "top 95%" } });
+      const descriptionSplit = new SplitText(descriptionRef.current, { type: "words" });
+      gsap.fromTo(descriptionSplit.words, { filter: 'blur(3px)', opacity: 0 }, { opacity: 1, filter: 'blur(0px)', stagger: 0.004, duration: 0.16, ease: 'power3.out', scrollTrigger: { trigger: descriptionRef.current, start: "top bottom" } });
     }
 
     // image parallax effect

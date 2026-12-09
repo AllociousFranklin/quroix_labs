@@ -20,11 +20,11 @@ export const SectionKPI = () => {
     useEffect(() => {
 
         // subheadline box animation
-        gsap.to(subheadlineBoxRef.current, { opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power1', scrollTrigger: { trigger: subheadlineBoxRef.current, start: "top 95%" } });
+        gsap.to(subheadlineBoxRef.current, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power3.out', scrollTrigger: { trigger: subheadlineBoxRef.current, start: "top bottom" } });
 
         // headline text animation
         const titleSplit = new SplitText(titleRef.current, { type: "words" });
-        gsap.fromTo(titleSplit.words, { 'will-change': 'opacity, transform', filter: 'blur(8px)', opacity: 0, yPercent: 100 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.085, duration: 1, ease: "power2", scrollTrigger: { trigger: titleRef.current, start: "top 95%" } });
+        gsap.fromTo(titleSplit.words, { 'will-change': 'opacity, transform', filter: 'blur(3px)', opacity: 0, yPercent: 40 }, { opacity: 1, filter: 'blur(0px)', yPercent: 0, stagger: 0.008, duration: 0.18, ease: "power3.out", scrollTrigger: { trigger: titleRef.current, start: "top bottom" } });
 
         // bento grid boxes animations
         gsap.fromTo(bentoBoxRef1.current, { rotationY: 30, scale: 0.6, opacity: 0 }, { rotationY: 0, scale: 1, opacity: 1, duration: 0.75, ease: 'power1', ease: 'power1', scrollTrigger: { trigger: bentoBoxRef1.current, start: "top bottom" } });
