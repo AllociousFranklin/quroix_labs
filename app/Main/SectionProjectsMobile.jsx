@@ -16,12 +16,14 @@ import Link from 'next/link';
 const PROJECTS = [
   { src: "/mockups/trielementdesign.webp", alt: "MEP Design Consultants custom website development by Quroix Labs", href: "https://trielementdesign.com/", external: true },
   { src: "/mockups/trielement.webp", alt: "BIM Engineering Studio custom website design by Quroix Labs", href: "https://www.studiotrielement.com/", external: true },
-  { src: "/mockups/heave.webp", alt: "Heave - Apex Gym Website by Quroix Labs", href: "https://flamegym.vercel.app/", external: true },
-  { src: "/mockups/essentia.webp", alt: "Essentia - Artist Portfolio Website by Quroix Labs", href: "https://tanishartist.in/", external: true },
-  { src: "/mockups/kinimatic.webp", alt: "Kinimatic - SMMA Agency Website by Quroix Labs", href: "https://wework4u.services/", external: true },
-  { src: "/mockups/peak.webp", alt: "Peak - Wholesale Product Catalogue by Quroix Labs", href: "https://sribalajienterprises-xi.vercel.app/", external: true },
+  { src: "/mockups/heave.webp", alt: "Flame Fitness Studio Website by Quroix Labs", href: "https://www.flamefitnessstudio.co.in/", external: true },
+  { src: "/mockups/essentia.webp", alt: "Tanish - Theory of Arts Portfolio Website by Quroix Labs", href: "https://tanishartist.in/", external: true },
+  { src: "/mockups/kinimatic.webp", alt: "Work4U - Digital Agency Website by Quroix Labs", href: "https://wework4u.services/", external: true },
+  { src: "/mockups/peak.webp", alt: "Sri Balaji Enterprises - Wholesale Product Catalogue by Quroix Labs", href: "https://sribalajienterprises-jet.vercel.app/", external: true },
   { src: "/mockups/vitalenta.webp", alt: "Vitalenta - Aura Luxury Salon Website by Quroix Labs", href: "https://studio-vogue.vercel.app/", external: true },
-  { src: "/mockups/rev.webp", alt: "Rev - Brim Clocks E-commerce by Quroix Labs", href: "https://brimclocks.com/", external: true }
+  { src: "/mockups/rev.webp", alt: "BRIM Clocks E-commerce by Quroix Labs", href: "https://brimclocks.com/", external: true },
+  { src: "/mockups/ffcakes.webp", alt: "FF Cakes - Farsi's Fabulous Cakes Website by Quroix Labs", href: "https://www.ffcakes.in/", external: true },
+  { src: "/mockups/buffagen.webp", alt: "Buffagen - Export & AI-Search Optimized Website by Quroix Labs", href: "https://buffagen.com/", external: true }
 ];
 
 gsap.registerPlugin(SplitText, ScrollTrigger);

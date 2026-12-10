@@ -261,9 +261,9 @@ export const WorksPageSection = () => {
                     <div className="works-item-border" />
                   </div>
                   <div className="works-item" >
-                    <Link href="https://flamegym.vercel.app/" target="_blank" rel="noopener noreferrer" className="works-item-content" style={{ textDecoration: 'none' }} title="Flame Gym" aria-label="Visit Flame Gym website">
+                    <Link href="https://www.flamefitnessstudio.co.in/" target="_blank" rel="noopener noreferrer" className="works-item-content" style={{ textDecoration: 'none' }} title="Flame Fitness Studio" aria-label="Visit Flame Fitness Studio website">
                       <div className="works-item-content-textbox">
-                        <h2 className="subheadline white" >FLAME GYM</h2>
+                        <h2 className="subheadline white" >FLAME FITNESS STUDIO</h2>
                         <div className="works-item-content-textbox-row">
                           <div className="works-item-content-textbox-button">
                             <p className="small-description white" >Membership Intelligence</p>
@@ -312,19 +312,19 @@ export const WorksPageSection = () => {
                     <div className="works-item-border" />
                   </div>
                   <div className="works-item" >
-                    <Link href="https://sribalajienterprises-xi.vercel.app/" target="_blank" rel="noopener noreferrer" className="works-item-content" style={{ textDecoration: 'none' }}>
+                    <Link href="https://sribalajienterprises-jet.vercel.app/" target="_blank" rel="noopener noreferrer" className="works-item-content" style={{ textDecoration: 'none' }}>
                       <div className="works-item-content-textbox">
-                        <h2 className="subheadline white" >WholeSale Product Catalogue</h2>
+                        <h2 className="subheadline white" >Sri Balaji Enterprises</h2>
                         <div className="works-item-content-textbox-row">
                           <div className="works-item-content-textbox-button">
                             <p className="small-description white" >Automated Catalogue</p>
                           </div>
                           <div className="works-item-content-textbox-button">
-                            <p className="small-description white" >Branding</p>
+                            <p className="small-description white" >WhatsApp Ordering</p>
                           </div>
                         </div>
                       </div>
-                      <Image src="/mockups/peak.webp" className="works-item-content-image" width={750} height={750} loading="lazy" alt="Wholesale product catalogue by QuroixLabs" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                      <Image src="/mockups/peak.webp" className="works-item-content-image" width={750} height={750} loading="lazy" alt="Sri Balaji Enterprises wholesale product catalogue by QuroixLabs" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
                     </Link>
                     <div className="works-item-border" />
                   </div>
@@ -342,6 +342,40 @@ export const WorksPageSection = () => {
                         </div>
                       </div>
                       <Image src="/mockups/rev.webp" className="works-item-content-image" width={750} height={750} loading="lazy" alt="BRIM Clocks e-commerce website by QuroixLabs" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                    </Link>
+                    <div className="works-item-border" />
+                  </div>
+                  <div className="works-item" >
+                    <Link href="https://www.ffcakes.in/" target="_blank" rel="noopener noreferrer" className="works-item-content" style={{ textDecoration: 'none' }}>
+                      <div className="works-item-content-textbox">
+                        <h2 className="subheadline white" >FF Cakes</h2>
+                        <div className="works-item-content-textbox-row">
+                          <div className="works-item-content-textbox-button">
+                            <p className="small-description white" >Brand Website</p>
+                          </div>
+                          <div className="works-item-content-textbox-button">
+                            <p className="small-description white" >Artisanal Bakery</p>
+                          </div>
+                        </div>
+                      </div>
+                      <Image src="/mockups/ffcakes.webp" className="works-item-content-image" width={750} height={750} loading="lazy" alt="FF Cakes - Farsi's Fabulous Cakes website by QuroixLabs" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                    </Link>
+                    <div className="works-item-border" />
+                  </div>
+                  <div className="works-item" >
+                    <Link href="https://buffagen.com/" target="_blank" rel="noopener noreferrer" className="works-item-content" style={{ textDecoration: 'none' }}>
+                      <div className="works-item-content-textbox">
+                        <h2 className="subheadline white" >Buffagen</h2>
+                        <div className="works-item-content-textbox-row">
+                          <div className="works-item-content-textbox-button">
+                            <p className="small-description white" >Export Platform</p>
+                          </div>
+                          <div className="works-item-content-textbox-button">
+                            <p className="small-description white" >AI-Search (llms.txt)</p>
+                          </div>
+                        </div>
+                      </div>
+                      <Image src="/mockups/buffagen.webp" className="works-item-content-image" width={750} height={750} loading="lazy" alt="Buffagen export & AI-search optimized website by QuroixLabs" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
                     </Link>
                     <div className="works-item-border" />
                   </div>

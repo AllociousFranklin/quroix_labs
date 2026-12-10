@@ -120,7 +120,7 @@ const CaseStudyGymContent = () => {
                 <span className="casestudy-info-tag">Webhook Automation</span>
                 <span className="casestudy-info-tag">Next.js</span>
               </div>
-              <a href="https://flamegym.vercel.app/" target="_blank" rel="noopener noreferrer" className="casestudy-info-live-link">
+              <a href="https://www.flamefitnessstudio.co.in/" target="_blank" rel="noopener noreferrer" className="casestudy-info-live-link">
                 Visit Live Project ↗
               </a>
             </div>
