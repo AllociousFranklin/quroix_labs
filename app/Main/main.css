@@ -506,6 +506,51 @@
     pointer-events: none;
 }
 
+.projects-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(18, 18, 22, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.projects-arrow-btn--left {
+    left: clamp(16px, 4vw, 64px);
+}
+
+.projects-arrow-btn--right {
+    right: clamp(16px, 4vw, 64px);
+}
+
+.projects-arrow-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.06);
+}
+
+.projects-arrow-btn:active {
+    transform: translateY(-50%) scale(0.96);
+}
+
+.projects-arrow-icon {
+    width: 22px;
+    height: 22px;
+}
+
 .project-content-wrapper {
     width: 75%;
     max-width: 960px;

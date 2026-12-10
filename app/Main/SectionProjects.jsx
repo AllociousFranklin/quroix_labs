@@ -6,7 +6,7 @@ import gsap from "gsap";
 import SplitText from "gsap/src/SplitText";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import Marquee from "react-fast-marquee";
-import { Hand, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hand, Star } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import { DotButton, useDotButton } from './Carousel/EmblaCarouselDotButton'
 import Fade from 'embla-carousel-fade'
@@ -14,16 +14,16 @@ import Image from "next/image";
 import Link from 'next/link';
 
 const PROJECTS = [
-  { src: "/mockups/trielementdesign.webp", alt: "MEP Design Consultants custom website development by Quroix Labs", href: "https://trielementdesign.com/", external: true },
   { src: "/mockups/trielement.webp", alt: "BIM Engineering Studio custom website design by Quroix Labs", href: "https://www.studiotrielement.com/", external: true },
+  { src: "/mockups/trielementdesign.webp", alt: "MEP Design Consultants custom website development by Quroix Labs", href: "https://trielementdesign.com/", external: true },
   { src: "/mockups/kinimatic.webp", alt: "Work4U - Digital Agency Website by Quroix Labs", href: "https://wework4u.services/", external: true },
+  { src: "/mockups/ffcakes.webp", alt: "FF Cakes - Farsi's Fabulous Cakes Website by Quroix Labs", href: "https://www.ffcakes.in/", external: true },
+  { src: "/mockups/buffagen.webp", alt: "Buffagen - Export & AI-Search Optimized Website by Quroix Labs", href: "https://buffagen.com/", external: true },
   { src: "/mockups/heave.webp", alt: "Flame Fitness Studio Website by Quroix Labs", href: "https://www.flamefitnessstudio.co.in/", external: true },
+  { src: "/mockups/peak.webp", alt: "Sri Balaji Enterprises - Wholesale Product Catalogue by Quroix Labs", href: "https://sribalajienterprises-jet.vercel.app/", external: true },
   { src: "/mockups/essentia.webp", alt: "Tanish - Theory of Arts Portfolio Website by Quroix Labs", href: "https://tanishartist.in/", external: true },
   { src: "/mockups/vitalenta.webp", alt: "Vitalenta - Aura Luxury Salon Website by Quroix Labs", href: "https://studio-vogue.vercel.app/", external: true },
-  { src: "/mockups/peak.webp", alt: "Sri Balaji Enterprises - Wholesale Product Catalogue by Quroix Labs", href: "https://sribalajienterprises-jet.vercel.app/", external: true },
-  { src: "/mockups/rev.webp", alt: "BRIM Clocks E-commerce by Quroix Labs", href: "https://brimclocks.com/", external: true },
-  { src: "/mockups/ffcakes.webp", alt: "FF Cakes - Farsi's Fabulous Cakes Website by Quroix Labs", href: "https://www.ffcakes.in/", external: true },
-  { src: "/mockups/buffagen.webp", alt: "Buffagen - Export & AI-Search Optimized Website by Quroix Labs", href: "https://buffagen.com/", external: true }
+  { src: "/mockups/rev.webp", alt: "BRIM Clocks E-commerce by Quroix Labs", href: "https://brimclocks.com/", external: true }
 ];
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
@@ -76,6 +76,38 @@ export const SectionProjects = () => {
       e.preventDefault();
     }
   };
+
+  const handlePrevSlide = (e) => {
+    e?.stopPropagation();
+    emblaApi?.scrollPrev();
+  };
+
+  const handleNextSlide = (e) => {
+    e?.stopPropagation();
+    emblaApi?.scrollNext();
+  };
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || e.target?.isContentEditable) return;
+      if (!contentRef.current) return;
+      const rect = contentRef.current.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        emblaApi.scrollPrev();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        emblaApi.scrollNext();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [emblaApi]);
 
   // FOLLOWING CURSOR
   useEffect(() => {
@@ -168,6 +200,26 @@ export const SectionProjects = () => {
         </div>
         <div className="projects-gradient-top" />
         <div className="projects-gradient-bottom" />
+        <button
+          type="button"
+          className="projects-arrow-btn projects-arrow-btn--left"
+          onClick={handlePrevSlide}
+          onMouseEnter={() => setShowCursor(false)}
+          onMouseLeave={() => setShowCursor(true)}
+          aria-label="Previous project"
+        >
+          <ChevronLeft className="projects-arrow-icon" />
+        </button>
+        <button
+          type="button"
+          className="projects-arrow-btn projects-arrow-btn--right"
+          onClick={handleNextSlide}
+          onMouseEnter={() => setShowCursor(false)}
+          onMouseLeave={() => setShowCursor(true)}
+          aria-label="Next project"
+        >
+          <ChevronRight className="projects-arrow-icon" />
+        </button>
         <div className="project-content-wrapper" ref={imageContainerRef} >
           <div className="projects-carousel" ref={emblaRef} >
             <div className="projects-carousel-row">
