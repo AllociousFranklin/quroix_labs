@@ -1,3 +1,4 @@
+import html
 import os
 import re
 
@@ -5,20 +6,21 @@ def extract_metadata(content):
     """Extracts title and description from Next.js metadata object."""
     metadata = {"title": "", "description": ""}
     
-    title_match = re.search(r'title:\s*["\'](.*?)["\']', content)
+    title_match = re.search(r'(?:default|title):\s*["\'](.*?)["\']', content)
     if title_match:
-        metadata["title"] = title_match.group(1)
+        metadata["title"] = html.unescape(title_match.group(1))
         
     desc_match = re.search(r'description:\s*["\'](.*?)["\']', content)
     if desc_match:
-        metadata["description"] = desc_match.group(1)
+        metadata["description"] = html.unescape(desc_match.group(1))
         
     return metadata
 
 def clean_text(text):
-    """Cleans HTML tags and JS expressions from text."""
+    """Cleans HTML tags, entities, and JS expressions from text."""
     text = re.sub(r'<[^>]+>', ' ', text)
     text = re.sub(r'\{.*?\}', '', text) # Remove JS expressions
+    text = html.unescape(text)
     text = text.replace('\n', ' ').strip()
     return ' '.join(text.split())
 
@@ -127,26 +129,49 @@ def run():
                 page_content = f.read()
             
             metadata = extract_metadata(page_content)
+            if route == "/" and not metadata["title"]:
+                layout_path = os.path.join(app_dir, "layout.jsx")
+                if os.path.exists(layout_path):
+                    with open(layout_path, "r", encoding="utf-8") as lf:
+                        metadata = extract_metadata(lf.read())
             
             # For hierarchical mirroring, we need to collect all nodes from all components in this route
             all_nodes = []
+            excluded_files = {"layout.jsx", "not-found.jsx", "loading.jsx", "Navigation.jsx", "robots.jsx"}
             
             # First, check components in the same folder as page.jsx
-            for file in files:
-                if (file.endswith(".jsx") or file.endswith(".tsx")) and file != "layout.jsx":
+            for file in sorted(files):
+                if (file.endswith(".jsx") or file.endswith(".tsx")) and file not in excluded_files:
                     with open(os.path.join(root, file), "r", encoding="utf-8") as f:
                         all_nodes.extend(extract_hierarchical_content(f.read()))
             
-            # Special case for Home page (Main folder)
+            # Special case for Home page (Main folder in logical section order)
             if route == "/":
                 main_dir = os.path.join(app_dir, "Main")
                 if os.path.exists(main_dir):
-                    # We want to process these in a specific order if possible, but for now we walk
-                    for m_root, m_dirs, m_files in os.walk(main_dir):
-                        for m_file in m_files:
-                            if m_file.endswith(".jsx") or m_file.endswith(".tsx"):
-                                with open(os.path.join(m_root, m_file), "r", encoding="utf-8") as f:
-                                    all_nodes.extend(extract_hierarchical_content(f.read()))
+                    ordered_sections = [
+                        "SectionHero.jsx",
+                        "SectionServices.jsx",
+                        "SectionProjects.jsx",
+                        "SectionTechstack.jsx",
+                        "SectionTestimonials.jsx",
+                        "SectionKPI.jsx",
+                        "SectionFAQ.jsx",
+                        "SectionFooter.jsx",
+                    ]
+                    for m_file in ordered_sections:
+                        m_path = os.path.join(main_dir, m_file)
+                        if os.path.exists(m_path):
+                            with open(m_path, "r", encoding="utf-8") as f:
+                                all_nodes.extend(extract_hierarchical_content(f.read()))
+                        if m_file == "SectionFAQ.jsx":
+                            faq_data_path = os.path.join(main_dir, "faqData.js")
+                            if os.path.exists(faq_data_path):
+                                with open(faq_data_path, "r", encoding="utf-8") as ff:
+                                    faq_raw = ff.read()
+                                for q, a in re.findall(r'question:\s*"([^"]+)"\s*,\s*answer:\s*(?:\n\s*)?"([^"]+)"', faq_raw):
+                                    all_nodes.append({"tag": "h3", "content": html.unescape(q)})
+                                    all_nodes.append({"tag": "p", "content": html.unescape(a)})
 
             # De-duplicate adjacent identical nodes (artifact of multi-component extraction)
             deduped_nodes = []

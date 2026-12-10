@@ -11,6 +11,8 @@ Back to Works
 
 ## SMMA Agency
 
+Executive Summary
+
 ### We engineered an autonomous growth engine for a high-volume SMMA, deploying AI-driven lead scoring and automated onboarding pipelines. By integrating real-time sentiment analysis and multi-channel orchestration, we transformed their client acquisition process from a manual bottleneck into a scalable, intelligent system.
 
 Industrial Context

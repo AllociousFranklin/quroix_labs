@@ -5,12 +5,24 @@ export default function robots() {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/llms.txt', '/mirrors/'],
         disallow: ['/private/', '/_next/', '/api/'],
       },
       {
-        userAgent: ['GPTBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'OAI-SearchBot'],
-        allow: '/',
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'OAI-SearchBot',
+          'Google-Extended',
+          'PerplexityBot',
+          'Perplexity-User',
+          'ClaudeBot',
+          'Claude-Web',
+          'Applebot-Extended',
+          'CCBot',
+        ],
+        allow: ['/', '/llms.txt', '/mirrors/'],
+        disallow: ['/private/', '/_next/', '/api/'],
       },
       {
         userAgent: 'AdsBot-Google',
@@ -24,5 +36,5 @@ export default function robots() {
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,
-  }
+  };
 }

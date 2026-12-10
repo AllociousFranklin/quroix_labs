@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ReactLenis, useLenis } from 'lenis/react'
+import { ReactLenis } from 'lenis/react'
 import { SectionHero } from "./SectionHero";
 import dynamic from 'next/dynamic';
 
@@ -13,51 +13,11 @@ const SectionServices = dynamic(() => import("./SectionServices").then((mod) => 
 const SectionProjects = dynamic(() => import("./SectionProjects").then((mod) => mod.SectionProjects));
 const SectionProjectsMobile = dynamic(() => import("./SectionProjectsMobile").then((mod) => mod.SectionProjectsMobile));
 const SectionKPI = dynamic(() => import("./SectionKPI").then((mod) => mod.SectionKPI));
+const SectionFAQ = dynamic(() => import("./SectionFAQ").then((mod) => mod.SectionFAQ));
 
 import "./main.css";
-import { useEffect, useLayoutEffect, useState } from 'react';
-import { useProgress } from "@react-three/drei";
 
 const Main = () => {
-
-  const { progress } = useProgress();
-  const [fadeOut, setFadeOut] = useState(false);
-  const lenis = useLenis();
-
-  const dismissLoader = () => {
-    const loader = document.getElementById('global-loader');
-    if (loader && loader.style.display !== 'none') {
-      loader.style.opacity = '0';
-      setTimeout(() => { loader.style.display = 'none'; }, 500);
-    }
-    window.__loaderDismissed = true;
-  };
-
-  useLayoutEffect(() => {
-    if (progress === 100) {
-      dismissLoader();
-      lenis?.start();
-    }
-  }, [progress, lenis]);
-
-  useEffect(() => {
-    // Stop scrolling on mount if loader is active
-    if (lenis && !window.__loaderDismissed) {
-      lenis.stop();
-    }
-
-    // If inline script already dismissed it, just start lenis
-    if (window.__loaderDismissed) {
-      lenis?.start();
-      return;
-    }
-    const timer = setTimeout(() => {
-      dismissLoader();
-      lenis?.start();
-    }, 3500);
-    return () => clearTimeout(timer);
-  }, [lenis]);
-
   return (
     <ReactLenis root>
       <SectionHero />
@@ -75,6 +35,8 @@ const Main = () => {
       <SectionTestimonials />
       <div className="normal-padding" />
       <SectionKPI />
+      <div className="normal-padding" />
+      <SectionFAQ />
       <div className="normal-padding" />
       <SectionFlower />
       <div className="normal-padding" />

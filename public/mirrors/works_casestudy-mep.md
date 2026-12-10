@@ -11,6 +11,8 @@ Back to Works
 
 ## MEP Design Consultants
 
+Executive Summary
+
 ### We deployed a high-performance cognitive infrastructure for MEP Design Consultants, integrating autonomous workflows into their engineering pipeline. By leveraging the FlowPilot engine, we automated the processing of technical specifications, reducing manual data entry and accelerating project delivery for their global client base.
 
 Industrial Context

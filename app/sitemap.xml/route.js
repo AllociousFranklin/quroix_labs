@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   const baseUrl = 'https://quroixlabs.com';
-  const lastMod = '2026-04-30';
+  const lastMod = '2026-12-10';
 
   const pages = [
     {
@@ -19,12 +19,11 @@ export async function GET() {
       videos: [
         {
           thumbnail_loc: `${baseUrl}/images/quroixlabs.png`,
-          title: 'Quroix Labs - Engineering Technology Showreel',
+          title: 'Quroix Labs - Services & Capabilities Showreel',
           description: 'Showcasing autonomous AI agents and enterprise-grade automation solutions powered by FlowPilot and AgentCore.',
-          content_loc: `${baseUrl}/videos/hero.mp4`,
+          content_loc: `${baseUrl}/videos/serviceshighquality.mp4`,
           player_loc: `${baseUrl}/`,
-          duration: 60,
-          publication_date: '2026-04-30T00:00:00Z'
+          publication_date: '2026-12-10T00:00:00Z'
         }
       ]
     },
@@ -53,6 +52,18 @@ export async function GET() {
       ]
     },
     {
+      url: `${baseUrl}/location/chennai`,
+      priority: '0.85',
+      changefreq: 'monthly',
+      images: [
+        {
+          loc: `${baseUrl}/images/quroixlabs.png`,
+          title: 'AI Automation Agency in Chennai | Quroix Labs',
+          caption: 'Chennai headquarters for autonomous AI agents, RAG pipelines, and enterprise workflow automation.'
+        }
+      ]
+    },
+    {
       url: `${baseUrl}/contact`,
       priority: '0.8',
       changefreq: 'monthly'
@@ -75,7 +86,7 @@ export async function GET() {
       changefreq: 'monthly',
       images: [
         {
-          loc: `${baseUrl}/images/test18.webp`,
+          loc: `${baseUrl}/mockups/trielementdesign.webp`,
           title: 'MEP Design Consultants Case Study',
           caption: '30% reduction in technical bid response latency via FlowPilot engine.'
         }
@@ -87,7 +98,7 @@ export async function GET() {
       changefreq: 'monthly',
       images: [
         {
-          loc: `${baseUrl}/images/test19.webp`,
+          loc: `${baseUrl}/mockups/kinimatic.webp`,
           title: 'SMMA Agency Case Study',
           caption: '40% growth in high-intent lead generation through automated engagement.'
         }
@@ -99,7 +110,7 @@ export async function GET() {
       changefreq: 'monthly',
       images: [
         {
-          loc: `${baseUrl}/images/test20.webp`,
+          loc: `${baseUrl}/mockups/heave.webp`,
           title: 'Flame Gym Case Study',
           caption: '30% reduction in membership churn via persistent retention agents.'
         }
@@ -146,8 +157,8 @@ export async function GET() {
       <video:title><![CDATA[${vid.title}]]></video:title>
       <video:description><![CDATA[${vid.description}]]></video:description>
       <video:content_loc>${vid.content_loc}</video:content_loc>
-      <video:player_loc>${vid.player_loc}</video:player_loc>
-      <video:duration>${vid.duration}</video:duration>
+      <video:player_loc>${vid.player_loc}</video:player_loc>${vid.duration ? `
+      <video:duration>${vid.duration}</video:duration>` : ''}
       <video:publication_date>${vid.publication_date}</video:publication_date>
     </video:video>`).join('') : ''}
   </url>`;

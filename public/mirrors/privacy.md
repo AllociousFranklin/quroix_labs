@@ -11,11 +11,11 @@
 
 Effective Date: March 2026
 
-At QuroixLabs (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), prioritizing your privacy and safeguarding your personal data is a foundational element of our engineering practice. This Privacy Policy strictly defines our methodology for capturing, handling, and legally utilizing information when you navigate our platform or engage with our services.
+At QuroixLabs ("we", "us", or "our"), prioritizing your privacy and safeguarding your personal data is a foundational element of our engineering practice. This Privacy Policy strictly defines our methodology for capturing, handling, and legally utilizing information when you navigate our platform or engage with our services.
 
 ### 1. Data Collection
 
-When navigating our site or submitting inquiries, we may process information that directly or indirectly identifies you (&quot;Personal Data&quot;). This broadly encompasses: • Contact Information: Your name, corporate email address, organizational affiliations, and phone numbers captured through intake forms. • Automated Identifiers: Protocol (IP) addresses, user-agent parsing, browser specifics, and temporal timestamps indicating website interactions, managed securely via Next.js server middlewares.
+When navigating our site or submitting inquiries, we may process information that directly or indirectly identifies you ("Personal Data"). This broadly encompasses: • Contact Information: Your name, corporate email address, organizational affiliations, and phone numbers captured through intake forms. • Automated Identifiers: Protocol (IP) addresses, user-agent parsing, browser specifics, and temporal timestamps indicating website interactions, managed securely via Next.js server middlewares.
 
 ### 2. Utilization of Data
 

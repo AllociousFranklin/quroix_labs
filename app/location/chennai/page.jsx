@@ -29,7 +29,7 @@ export default function ChennaiLocation() {
     "url": "https://quroixlabs.com/location/chennai",
     "image": "https://quroixlabs.com/images/quroixlabs.png",
     "telephone": "+91-6382696238",
-    "email": "quroixlabs@gmail.com",
+    "email": "operations@quroixlabs.com",
     "priceRange": "$$$$",
     "address": {
       "@type": "PostalAddress",

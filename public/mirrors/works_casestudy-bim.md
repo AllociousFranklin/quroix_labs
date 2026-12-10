@@ -11,6 +11,8 @@ Back to Works
 
 ## BIM Engineering Studio
 
+Executive Summary
+
 ### We architected a secure, multi-agent orchestration layer for BIM Engineering Studio, enabling real-time analysis of Building Information Modeling data. Utilizing the AgentCore Framework, we deployed custom RAG pipelines that allow architects and engineers to query complex CAD datasets via natural language, drastically reducing information retrieval time.
 
 Industrial Context

@@ -11,6 +11,8 @@ Back to Works
 
 ## Flame Gym
 
+Executive Summary
+
 ### We deployed an automated membership intelligence system for Flame Gym, utilizing persistent, always-on recurring agents to manage member engagement and retention. By orchestrating the AgentCore Framework with personalized productivity agents, we created a seamless, high-energy digital experience that proactively addresses member churn.
 
 Industrial Context

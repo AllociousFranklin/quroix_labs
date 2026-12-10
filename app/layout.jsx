@@ -61,10 +61,9 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'G-PKD0WX02BV', // Current GA4 ID
-    // googleSearchConsole: 'YOUR_VERIFICATION_ID_HERE', 
-  },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
   category: 'technology',
 };
 
@@ -100,45 +99,23 @@ export default function RootLayout({ children }) {
         <SchemaMarkup />
       </head>
       <body className={`${sfProText.variable} ${sfProDisplay.variable} ${causten.variable}`}>
-        {/* Global Loading Screen */}
-        <div id="global-loader" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: '#010101', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'opacity 0.5s ease-in-out', pointerEvents: 'auto' }}>
-          <img src="/images/loading.gif" style={{ width: 'clamp(150px, 15vw, 240px)', height: 'auto', objectFit: 'contain' }} alt="Loading" />
-        </div>
-        {/* Auto-dismiss loader after 3s — runs before React hydration */}
-        <script dangerouslySetInnerHTML={{ __html: `
-          setTimeout(function(){
-            var l=document.getElementById('global-loader');
-            if(l){l.style.opacity='0';setTimeout(function(){l.style.display='none'},500)}
-            window.__loaderDismissed=true;
-          },3000);
-        `}} />
-
         <Navigation />
         {children}
 
-        {/* Deferred Google Analytics (3.5s delay for performance) */}
+        {/* Google Analytics (GA4) */}
         <Script
-          id="deferred-gtag"
-          strategy="lazyOnload"
+          src="https://www.googletagmanager.com/gtag/js?id=G-PKD0WX02BV"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtag-init"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              const loadGTM = function () {
-                if (window.gtmLoaded) return;
-                window.gtmLoaded = true;
-                var script = document.createElement('script');
-                script.async = true;
-                script.src = "https://www.googletagmanager.com/gtag/js?id=G-PKD0WX02BV";
-                document.head.appendChild(script);
-
-                script.onload = function () {
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag() { dataLayer.push(arguments); }
-                  gtag('js', new Date());
-                  gtag('config', 'G-PKD0WX02BV');
-                };
-                ['scroll', 'mousemove', 'touchstart', 'keydown'].forEach(e => window.removeEventListener(e, loadGTM));
-              };
-              ['scroll', 'mousemove', 'touchstart', 'keydown'].forEach(e => window.addEventListener(e, loadGTM, { once: true, passive: true }));
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-PKD0WX02BV');
             `,
           }}
         />

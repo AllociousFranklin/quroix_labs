@@ -1,6 +1,5 @@
-"use client";
-
 import React from "react";
+import { faqData } from "../Main/faqData";
 
 export const SchemaMarkup = () => {
   const organizationSchema = {
@@ -35,13 +34,14 @@ export const SchemaMarkup = () => {
       "streetAddress": "43, Vivekanandhar Street, KK Nagar",
       "addressLocality": "Chennai",
       "addressRegion": "Tamil Nadu",
+      "postalCode": "600078",
       "addressCountry": "IN"
     },
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+91-6382696238",
       "contactType": "customer service",
-      "email": "quroixlabs@gmail.com",
+      "email": "operations@quroixlabs.com",
       "availableLanguage": ["English"]
     },
     "knowsAbout": [
@@ -63,12 +63,7 @@ export const SchemaMarkup = () => {
     "name": "Quroix Labs",
     "url": "https://quroixlabs.com",
     "publisher": { "@id": "https://quroixlabs.com/#organization" },
-    "description": "Engineering Technology That Moves Business Forward",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://quroixlabs.com/works?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "description": "Engineering Technology That Moves Business Forward"
   };
 
   const localBusinessSchema = {
@@ -79,7 +74,7 @@ export const SchemaMarkup = () => {
     "url": "https://quroixlabs.com",
     "image": "https://quroixlabs.com/images/quroixlabs.png",
     "telephone": "+91-6382696238",
-    "email": "quroixlabs@gmail.com",
+    "email": "operations@quroixlabs.com",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "43, Vivekanandhar Street, KK Nagar",
@@ -95,22 +90,41 @@ export const SchemaMarkup = () => {
       { "@type": "Country", "name": "United Kingdom" },
       { "@type": "Country", "name": "United Arab Emirates" }
     ],
-    "serviceType": ["AI Automation", "Custom Software Development", "Intelligent Workflow Design", "Autonomous AI Agent Development"]
+    "serviceType": [
+      "AI Automation",
+      "Custom Software Development",
+      "Intelligent Workflow Design",
+      "Autonomous AI Agent Development"
+    ]
   };
 
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
+    </>
+  );
+};
+
+export const HomePageSchema = () => {
   const flowPilotSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "FlowPilot Engine",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Cloud-based",
-    "description": "Proprietary AI orchestration engine designed by Quroix Labs for complex enterprise workflow automation and multi-agent coordination. Handles legacy SOAP/REST APIs, SQL databases, and mainframe systems via secure, low-latency orchestration layers.",
-    "creator": { "@id": "https://quroixlabs.com/#organization" },
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    }
+    "description": "Proprietary AI orchestration engine designed by Quroix Labs for complex enterprise workflow automation and multi-agent coordination. Handles legacy SOAP/REST APIs, SQL databases, and enterprise systems via secure, low-latency orchestration layers.",
+    "creator": { "@id": "https://quroixlabs.com/#organization" }
   };
 
   const agentCoreSchema = {
@@ -221,118 +235,18 @@ export const SchemaMarkup = () => {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What does an AI automation agency do?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "An AI automation agency like Quroix Labs designs, builds, and deploys intelligent systems that automate complex business processes. This includes autonomous AI agents, workflow automation, RAG pipeline architecture, and custom software development — all engineered to reduce operational overhead and accelerate growth."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does the FlowPilot engine integrate with legacy systems?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The FlowPilot engine utilizes a modular adapter architecture, allowing it to interface with legacy SOAP/REST APIs, SQL databases, and mainframe systems via secure, low-latency orchestration layers. This means businesses can modernize their workflows without replacing existing infrastructure."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the typical ROI for an AgentCore deployment?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Clients typically report 30-40% reduction in operational overhead and a 3.5x faster ROI compared to traditional software development, with initial pilot programs achieving production readiness in 4-8 weeks."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How long does it take to implement AI automation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Quroix Labs typically delivers production-ready AI automation systems in 4-8 weeks using agile deployment methodology. This includes discovery, architecture design, agent development, integration testing, and production deployment with real-time monitoring."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What industries benefit most from AI automation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Quroix Labs has deployed AI automation across multiple industries including engineering consultancies, creative agencies, e-commerce platforms, luxury gyms and clinics, and professional services firms. Any industry with repetitive processes, data-heavy workflows, or complex decision-making can benefit significantly from AI automation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is an autonomous AI agent?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "An autonomous AI agent is a software system that can perceive its environment, make decisions, and take actions to achieve specific goals with minimal human intervention. Quroix Labs builds enterprise-grade autonomous agents using the AgentCore Framework, capable of handling tasks like lead scoring, document processing, data analysis, and workflow orchestration."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between RPA and AI automation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Traditional RPA (Robotic Process Automation) follows rigid, rule-based scripts, while AI automation uses machine learning, natural language processing, and autonomous agents to handle unstructured data, make intelligent decisions, and adapt to changing conditions. Quroix Labs specializes in AI-native automation that goes far beyond simple RPA."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a RAG pipeline?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A RAG (Retrieval-Augmented Generation) pipeline combines large language models with external knowledge bases to generate accurate, contextual responses. Quroix Labs architects enterprise RAG pipelines that allow AI agents to query proprietary company data — such as technical documentation, CAD files, or business records — via natural language, dramatically reducing information retrieval time."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does custom AI automation cost?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The cost of AI automation varies based on complexity, integration requirements, and scale. Quroix Labs offers consultation to assess your specific needs and provide a clear project scope. Contact us at quroixlabs@gmail.com or schedule a 30-minute strategy call to discuss your project."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can AI agents replace manual business processes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, AI agents can automate many manual business processes. Quroix Labs has replaced over 10,000 hours of manual labor across 50+ projects by deploying intelligent automation systems. Common processes automated include lead scoring, document processing, client onboarding, data analysis, membership management, and multi-channel communication orchestration."
-        }
+    "mainEntity": faqData.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
       }
-    ]
-  };
-
-  const aggregateRatingSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Quroix Labs AI Automation Services",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "bestRating": "5",
-      "ratingCount": "23",
-      "reviewCount": "23"
-    },
-    "brand": { "@id": "https://quroixlabs.com/#organization" }
+    }))
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(flowPilotSchema) }}
@@ -352,10 +266,6 @@ export const SchemaMarkup = () => {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingSchema) }}
       />
     </>
   );

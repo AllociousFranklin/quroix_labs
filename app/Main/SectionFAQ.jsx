@@ -2,25 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Plus, Minus, HelpCircle } from "lucide-react";
-
-const faqData = [
-  {
-    question: "How does the FlowPilot engine integrate with legacy systems?",
-    answer: "The FlowPilot engine utilizes a modular adapter architecture, allowing it to interface with legacy SOAP/REST APIs, SQL databases, and mainframe systems via secure, low-latency orchestration layers."
-  },
-  {
-    question: "What is the typical ROI for an AgentCore deployment?",
-    answer: "Clients typically report 30-40% reduction in operational overhead and a 3.5x faster ROI compared to traditional software development, with initial pilot programs achieving production readiness in 4-8 weeks."
-  },
-  {
-    question: "Does QuroixLabs provide custom AI automation for global clients?",
-    answer: "Yes, QuroixLabs is a global AI automation agency based in Chennai, delivering bespoke agentic infrastructure and intelligent workflows to enterprise clients across North America, Europe, and Asia."
-  },
-  {
-    question: "What industries does QuroixLabs serve?",
-    answer: "We specialize in high-complexity sectors including Engineering (BIM/MEP), Healthcare, Financial Services, and Digital Commerce, where accuracy and autonomous decision-making are critical."
-  }
-];
+import { faqData } from "./faqData";
 
 const FAQItem = ({ question, answer, index }) => {
   const [isOpen, setIsOpen] = useState(false);

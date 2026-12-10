@@ -9,7 +9,7 @@
 
 ## A Team Built for Delivery
 
-We&apos;re engineers, designers, and problem-solvers who build digital systems that drive real business outcomes — from concept to deployment.
+We're engineers, designers, and problem-solvers who build digital systems that drive real business outcomes — from concept to deployment.
 
 WHY US
 
@@ -19,13 +19,13 @@ Built for Clarity. Engineered for Scale. We approach every engagement as infrast
 
 What it really is: Websites engineered for credibility and conversion — combining clean design, fast performance, and strategic structure to signal authority from the first impression.
 
-Why it matters: You don&apos;t lose deals in meetings — you lose them when prospects visit a weak website.
+Why it matters: You don't lose deals in meetings — you lose them when prospects visit a weak website.
 
 ### Intelligent Automation That Scales Operations
 
 What it really is: Custom workflows and automation systems that eliminate manual work across sales, operations, and internal processes — turning repetitive tasks into reliable systems.
 
-Why it matters: Growth without automation doesn&apos;t scale. It creates bottlenecks.
+Why it matters: Growth without automation doesn't scale. It creates bottlenecks.
 
 ### Custom Software Built for Your Operations
 

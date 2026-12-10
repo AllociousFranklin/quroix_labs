@@ -19,13 +19,9 @@ Email
 
 quroixlabs@gmail.com
 
-Address
+Location
 
-43,vivekanandhar Street, KK Nagar
-
-Chennai
-
-Tamil Nadu
+Remote — Global Operations
 
 ### Frequently Asked Questions
 

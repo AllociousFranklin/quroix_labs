@@ -1,7 +1,11 @@
 import Main from "./Main/Main";
+import { HomePageSchema } from "./components/SchemaMarkup";
 
 export default function Home() {
   return (
-    <Main />
+    <>
+      <HomePageSchema />
+      <Main />
+    </>
   );
 }

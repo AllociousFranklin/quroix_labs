@@ -7,15 +7,11 @@
 ## Semantic Content Architecture
 
 
+)} {!isLeft && ( }
+
 ## Selected Client Projects
 
 Engineering technology that moves business forward through autonomous agents and intelligent workflows — delivering high-ROI automation for the global enterprise.
-
-### MEP DESIGN CONSULTANTS
-
-Intelligent Workflows
-
-AI Orchestration
 
 ### BIM ENGINEERING STUDIO
 
@@ -23,17 +19,41 @@ Enterprise AI Architecture
 
 Agentic Deployment
 
+### MEP DESIGN CONSULTANTS
+
+Intelligent Workflows
+
+AI Orchestration
+
 ### SMMA AGENCY
 
 Conversion Automation
 
 Growth Intelligence
 
-### FLAME GYM
+### FF Cakes
+
+Brand Website
+
+Artisanal Bakery
+
+### Buffagen
+
+Export Platform
+
+AI-Search (llms.txt)
+
+### FLAME FITNESS STUDIO
 
 Membership Intelligence
 
 Retention Systems
+
+### Sri Balaji Enterprises
+
+Automated Catalogue
+
+WhatsApp Ordering
 
 ### ARTIST PORTFOLIO
 
@@ -47,12 +67,6 @@ AI Orchestration
 
 Branding
 
-### WholeSale Product Catalogue
-
-Automated Catalogue
-
-Branding
-
 ### BRIM Clocks
 
 E-Commerce Intelligence
@@ -61,7 +75,7 @@ Branding
 
 Ready to start your project?
 
-### Let&apos;s discuss what you need
+### Let's discuss what you need
 
 ### Industries we serve
 
@@ -81,7 +95,7 @@ Engineering cognitive infrastructure — we deploy autonomous agents, RAG pipeli
 
 ### In-Depth Project Case Studies
 
-Real challenges, practical solutions, and measurable outcomes from client projects we&apos;ve delivered.
+Real challenges, practical solutions, and measurable outcomes from client projects we've delivered.
 
 ### AI Automation
 

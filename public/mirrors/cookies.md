@@ -15,7 +15,7 @@ QuroixLabs uses cookies and similar digital tracing technologies to augment your
 
 ### 1. Defining Cookies
 
-Cookies are minor text packets structurally downloaded to your device (mobile, desktop, or tablet) upon visiting a functioning website. They empower the central ecosystem to &quot;remember&quot; variables such as user actions and interface preferences (e.g., font scaling or login identities) autonomously over time.
+Cookies are minor text packets structurally downloaded to your device (mobile, desktop, or tablet) upon visiting a functioning website. They empower the central ecosystem to "remember" variables such as user actions and interface preferences (e.g., font scaling or login identities) autonomously over time.
 
 ### 2. Our Implementation Model
 
