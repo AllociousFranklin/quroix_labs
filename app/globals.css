@@ -1272,69 +1272,106 @@ section {
   /* FOOTER */
 
   .footer {
-    padding: 0 5vw;
-    padding-bottom: 8vw;
+    padding: 0 5vw 2rem;
     height: auto;
-    gap: 8vw;
+    gap: 1.75rem;
+  }
+
+  .footer .subheadline {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .footer .description {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .footer .small-description {
+    font-size: 0.8125rem;
+    line-height: 1.4;
   }
 
   .footer-marquee {
-    padding: 3vw 0;
-    margin-bottom: 5vw;
+    padding: 0.5rem 0;
+    margin-bottom: 0;
   }
 
   .footer-marquee-item {
-    padding: 2vw 4vw;
-    margin: 0 1.5vw;
-    font-size: 2.5vw;
-    border-radius: 30px;
+    padding: 0.45rem 0.95rem;
+    margin: 0 0.35rem;
+    font-size: 0.8125rem;
+    border-radius: 999px;
   }
 
   .footer-content {
     flex-direction: column;
-    gap: 8vw;
+    gap: 2rem;
   }
 
   .footer-content-left,
   .footer-content-right {
     width: 100%;
-    gap: 3vw;
   }
 
   .footer-content-left {
     padding: 0;
-  }
-
-  .footer-logo {
-    width: 12vw;
-  }
-
-  .footer-content-right {
-    justify-content: flex-start;
-    gap: 10vw;
-  }
-
-  .footer-content-right-column {
-    gap: 3vw;
-  }
-
-  .footer-column-contents {
-    gap: 2vw;
-  }
-
-  .footer-content-bottom {
-    flex-direction: column;
-    gap: 5vw;
+    gap: 0.65rem;
     align-items: flex-start;
   }
 
+  .footer-content-left .description {
+    max-width: 42ch;
+  }
+
+  .footer-logo {
+    width: 2.75rem;
+    height: auto;
+  }
+
+  .footer-content-right {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .footer-content-right-column {
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .footer-column-contents {
+    gap: 0.55rem;
+  }
+
+  .footer-column-contents-item .description {
+    font-size: 0.875rem;
+  }
+
+  .footer-content-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   .footer-socials {
-    gap: 4vw;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .footer-socials a {
+    display: inline-flex;
+    align-items: center;
   }
 
   .footer-socials-icon {
-    width: 5vw;
-    height: 5vw;
+    width: 1.25rem;
+    height: 1.25rem;
+    display: block;
   }
 
   /* CALENDLY OVERLAY */
@@ -1391,4 +1428,9 @@ section {
 @media (max-width: 480px) {
   .calendly-overlay-widget { max-width: 100%; width: 95%; }
   .calendly-inline-widget { min-width: unset; width: 100%; }
+
+  .footer-content-right {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
 }
